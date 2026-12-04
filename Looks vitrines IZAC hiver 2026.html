@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looks vitrines IZAC — Hiver 2026</title>
+<style>
+  :root{--ink:#1B2333;--soft:#5A6272;--bg:#F6F4EF;--card:#FFFEFB;--line:#E3DED3;--accent:#8C2F2F}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:28px 20px 12px;max-width:1200px;margin:auto}
+  h1{font-family:Georgia,serif;font-weight:600;font-size:30px;margin:0 0 6px}
+  .sub{color:var(--soft);font-size:14px;line-height:1.5}
+  nav{max-width:1200px;margin:8px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px}
+  nav button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer;color:var(--ink)}
+  nav button.on{background:var(--ink);color:#F6F4EF;border-color:var(--ink)}
+  main{max-width:1200px;margin:auto;padding:16px 20px 40px;display:grid;gap:20px}
+  .look{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .num{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h2{font-family:Georgia,serif;font-size:22px;margin:4px 0 4px}
+  .tag{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2px 8px;margin-right:4px;color:var(--soft)}
+  .total{text-align:right}
+  .total b{font-size:22px}
+  .total span{display:block;font-size:12px;color:var(--soft)}
+  .sw{display:flex;gap:4px;margin-top:6px}
+  .sw i{width:18px;height:18px;border-radius:50%;border:1px solid #0002;display:inline-block}
+  .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+  .item{text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .item img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#EEE}
+  .item div{padding:8px 10px;font-size:13px;line-height:1.35}
+  .item .role{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+  .item .p{font-weight:600;margin-top:2px}
+  .tip{margin-top:12px;font-size:14px;line-height:1.5;color:var(--soft);border-left:3px solid var(--accent);padding-left:10px}
+  footer{max-width:1200px;margin:auto;padding:0 20px 40px;font-size:12px;color:var(--soft);line-height:1.5}
+  @media print{nav{display:none}.look{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Looks vitrines — Hiver 2026</h1>
+  <div class="sub">8 looks composés à partir du catalogue izac.fr (relevé du 4 décembre 2026), regroupés en 3 vitrines de 2 à 3 silhouettes. Touchez un article pour ouvrir sa fiche.</div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>
+  Prix relevés sur izac.fr le 04/12/2026 : ils peuvent inclure des promotions en cours et différer du prix magasin. Disponibilité web ≠ stock magasin : à vérifier dans Fastmag avant de transmettre aux boutiques.
+</footer>
+<script>
+const IMG = id => `https://cdn.shopify.com/s/files/1/0260/4253/1895/files/${id}.webp`;
+const P = h => `https://izac.fr/products/${h}`;
+const S = q => `https://izac.fr/search?q=${encodeURIComponent(q)}`;
+const VITRINES = {
+  "Fêtes": "Vitrine « Fêtes » : soirée, cadeaux, rouge et noir",
+  "Ville": "Vitrine « Ville » : manteaux, laine, tenues de bureau",
+  "Casual": "Vitrine « Casual » : daim, denim, week-end"
+};
+const LOOKS = [
+ {v:"Fêtes", t:"Total black de fête", tags:["Soirée","Réveillon"], sw:["#15161A","#3A3B40","#6B6C70"],
+  tip:"Silhouette centrale de la vitrine. Le col montant noir à la place de la chemise fait plus moderne. En variante sur un second mannequin, la chemise ville noire.",
+  items:[
+   ["Costume","Costume 3 boutons noir",399.99,P("costume-3-boutons-noir-1"),"7_0b39dbd2-389a-4d39-bcfe-8f815bfc2d41"],
+   ["Maille","Pull col montant noir",89.99,P("pull-col-montant-noir"),"1_e19af9f8-97e0-4608-a870-b3bbbb8f25d9"],
+   ["Accessoire","Écharpe à motifs noirs",49.99,P("echarpe-a-motifs-noirs"),"1_11b9c65b-bd02-43d6-b8cb-4d5c8a08bf42"],
+   ["Accessoire","Ceinture à cliquet noire",69.99,P("ceinture-a-cliquet-noire"),"1_2e6309de-9469-43f1-b989-a06b4a77079b"],
+   ["Variante","Chemise ville noire",79.99,P("chemise-ajustee-col-italien-noirhe"),"1_a579b188-7cb4-40ba-9430-3eb9f2435581"]
+  ], excludeLast:true},
+ {v:"Fêtes", t:"Rouge de Noël", tags:["Cadeaux","Mérinos"], sw:["#1F2A44","#6E1F2B","#4A4C52","#A7A9AC"],
+  tip:"La touche de couleur de la vitrine. Bordeaux et marine se répondent. Poser le pack de chaussettes rouges au pied du mannequin, avec une étiquette « idée cadeau ».",
+  items:[
+   ["Manteau","Caban 6 boutons en laine mélangée marine",223.99,P("caban-6-boutons-en-laine-melangee-marine"),"1_110a5b39-670b-4a18-ba99-8901316f44b0"],
+   ["Maille","Pull col roulé en laine mérinos bordeaux",89.99,P("pull-col-roule-en-merinos-bordeaux"),"1_afb56400-e25f-4663-9398-548a0d23eb07"],
+   ["Bas","Pantalon chino anthracite",87.99,P("pantalon-chino-anthracite"),"1_74aead4e-bb13-4fac-89f4-f2b11799ad55"],
+   ["Accessoire","Écharpe unie gris chiné",59.99,P("echarpe-unie-gris-chine-1"),"1_38da0a45-bf49-453a-a88a-cd8afc159ff7"],
+   ["Cadeau","Pack de chaussettes rouges",17.99,P("pack-de-chaussettes-rouges"),"1_ab2cdcbd-fc71-40d9-9721-2e464aabc72d"]
+  ]},
+ {v:"Fêtes", t:"Velours châtaigne", tags:["Habillé décontracté","Velours"], sw:["#6B4429","#EDE6D6","#C9B48F"],
+  tip:"Ensemble velours ton sur ton, réchauffé par la chemise col indien écru. Il fait le lien entre le noir et le rouge des deux autres silhouettes.",
+  items:[
+   ["Veste","Veste col mao velours châtaigne",199.99,S("veste col mao velours châtaigne"),"1_c0363649-1c3c-4ba5-ba9f-4030bd20a80b"],
+   ["Bas","Pantalon en velours châtaigne",99.99,S("pantalon velours châtaigne"),"1_cf4e71f8-caa6-4dbb-8c32-3dbf177c183a"],
+   ["Chemise","Chemise col indien écru",79.99,P("chemise-ville-coton-ecru"),"1_9138452a-60aa-4105-b45b-311267dfa030"],
+   ["Accessoire","Écharpe à motifs beige",49.99,P("echarpe-a-motifs-beige"),"1_ccbe493b-35d1-49dd-b9ab-1f868fe0b8e1"]
+  ]},
+ {v:"Ville", t:"Marine & réglisse", tags:["Bureau","Mérinos"], sw:["#1F2A44","#3B2A22","#C19A6B"],
+  tip:"Le classique d'hiver. L'écharpe camel apporte la lumière sur le marine. Écharpe portée ouverte, manteau ouvert pour montrer le col roulé.",
+  items:[
+   ["Manteau","Manteau 3 boutons marine",230.99,P("manteau-3-boutons-marine"),"1_43e8f321-742a-412c-b798-f02e2790c682"],
+   ["Maille","Pull col roulé en laine mérinos réglisse",89.99,P("pull-col-roule-en-laine-merinos-reglisse"),"1_26a3c5e2-b0cf-4a82-8562-a349bc2d1455"],
+   ["Bas","Pantalon ville marine",79.99,P("pantalon-ville-marine-2"),"PVH26FLANNEL_MARINE_1"],
+   ["Accessoire","Écharpe unie camel",59.99,P("echarpe-unie-camel"),"1_13f020b9-cf1c-4f44-997b-963c0a5fcab8"],
+   ["Accessoire","Ceinture réversible marron",59.99,P("ceinture-reversible-marron-2"),"1_fcde4840-adf9-4a4f-bab6-6b7b0fec4029"]
+  ]},
+ {v:"Ville", t:"Gris flanelle & ciel", tags:["Bureau","Flanelle"], sw:["#7D8085","#BFD3E6","#1F2A44"],
+  tip:"Superposition chemise ciel + pull marine sous le manteau croisé gris. Laisser dépasser le col de chemise. Le pantalon flanelle gris rappelle la sélection Flanelle du site.",
+  items:[
+   ["Manteau","Manteau croisé gris",263.99,P("manteau-croise-gris"),"1_a0b00666-5375-4c7f-a529-de9cc4859983"],
+   ["Chemise","Chemise non iron ciel",89.99,P("chemise-non-iron-ciel"),"1_cd93f62d-3044-4cdf-a8c6-390a9fde3970"],
+   ["Maille","Pull en laine col rond marine",89.99,P("pull-en-laine-col-rond-marine-1"),"1_fa9d136a-c0a7-430d-a3da-fa29cd963133"],
+   ["Bas","Pantalon ville gris",79.99,P("pantalon-ville-gris"),"PVH26FLANNEL_GRIS_1"],
+   ["Accessoire","Écharpe unie marine",59.99,P("echarpe-unie-marine-1"),"1_09a71f20-ba21-41ca-a9ff-aedc8f91c246"]
+  ]},
+ {v:"Ville", t:"Camel chaleureux", tags:["Week-end chic","Mérinos"], sw:["#B98A57","#E8DCC6","#6A4632"],
+  tip:"Dégradé camel, beige et marron : la silhouette la plus claire, à placer côté entrée ou au premier plan pour attirer l'œil.",
+  items:[
+   ["Manteau","Manteau 3 boutons camel",263.99,P("manteau-3-boutons-camel"),"1_f3b3cf82-5ec5-4684-968d-4212c1396de6"],
+   ["Maille","Pull col cheminée en laine mérinos beige clair",89.99,P("pull-col-cheminee-en-laine-merinos-beige-c"),"1_45ce1887-fa69-485c-a4d1-b9a54d378280"],
+   ["Bas","Pantalon chino marron",87.99,P("pantalon-chino-marron"),"1_398d0fdc-7a5b-475d-9c4c-47fe1f59712b"],
+   ["Accessoire","Écharpe unie marron",59.99,P("echarpe-unie-marron"),"1_cf2fbdcf-7a0d-4ad7-95ba-dda2d316f63c"],
+   ["Accessoire","Ceinture à cliquet marron",69.99,P("ceinture-a-cliquet-marron-3"),"1_abf8b5a7-5c61-4333-be28-f5bfbd250118"]
+  ]},
+ {v:"Casual", t:"Daim & denim", tags:["Casual","Suède"], sw:["#B5875A","#EEE7D8","#2B3446"],
+  tip:"Blouson motard en suédine ouvert sur le demi-zip écru, avec le jean brut. Met en avant la sélection Daim du site.",
+  items:[
+   ["Blouson","Blouson motard en suédine camel",199.99,P("blouson-motard-en-suede-camel"),"1_0f93557f-0afd-49c5-82ca-290efeaf9f15"],
+   ["Maille","Pull col montant demi zippé écru",89.99,P("pull-col-montant-demi-zippe-ecru"),"1_f91d03d1-6258-4893-b2c4-0ed3c7aae212"],
+   ["Bas","Jean 5 poches regular brut",129.99,P("jean-5-poches-regular-brut-1"),"1_b1d70a72-fba6-41d9-9620-b475f657a71c"],
+   ["Accessoire","Ceinture réversible camel",59.99,P("ceinture-reversible-camel-1"),"1_dc5e2622-3683-463b-966c-775c1effdd58"]
+  ]},
+ {v:"Casual", t:"Week-end kaki", tags:["Casual","Petit prix"], sw:["#59603F","#1F2A44","#A8977E"],
+  tip:"Le look accessible de la vitrine. Doudoune sans manches sur la marinière, gavroche marine pour la touche de caractère.",
+  items:[
+   ["Doudoune","Doudoune sans manches kaki",99.99,S("doudoune sans manches kaki"),"1_75850964-34dd-496c-9a96-d66df62a511a"],
+   ["Maille","Pull col rond à rayures marine",89.99,P("pull-col-rond-a-rayures-marine-1"),"1_6c3144e3-9a06-4aa7-aeb0-e36268a09876"],
+   ["Bas","Pantalon 5 poches taupe",79.99,P("pantalon-5-poches-taupe"),"1_91cd716d-4dc2-4ed3-b2e8-014f8ba9fe95"],
+   ["Accessoire","Gavroche marine",49.99,P("gavroche-tissu-faux-uni-marine"),"1_72d5fe24-360e-4ffa-b787-23243bd5939a"],
+   ["Accessoire","Pack de chaussettes marine",17.99,P("pack-de-chaussettes-marine-2"),"1_9db1cf08-e277-4420-9a2f-ee5fbf174611"]
+  ]}
+];
+const eur = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const main = document.getElementById("main"), nav = document.getElementById("nav");
+let filter = "Toutes";
+function render(){
+  nav.innerHTML = ["Toutes",...Object.keys(VITRINES)].map(k=>`<button class="${k===filter?'on':''}" data-k="${k}">${k==="Toutes"?"Toutes les vitrines":"Vitrine "+k}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.k;render()});
+  let html = "", n = 0, cur = null;
+  LOOKS.forEach((L,i)=>{
+    if(filter!=="Toutes" && L.v!==filter) return;
+    if(L.v!==cur){cur=L.v; html += `<div class="sub" style="font-weight:600;color:var(--ink);margin-top:8px">${VITRINES[cur]}</div>`;}
+    const counted = L.excludeLast ? L.items.slice(0,-1) : L.items;
+    const tot = counted.reduce((s,x)=>s+x[2],0);
+    html += `<section class="look">
+      <div class="head"><div>
+        <div class="num">Look ${i+1} · Vitrine ${L.v}</div>
+        <h2>${L.t}</h2>
+        ${L.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+        <div class="sw">${L.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div>
+      </div>
+      <div class="total"><b>${eur(tot)}</b><span>${counted.length} articles${L.excludeLast?" (hors variante)":""}</span></div></div>
+      <div class="items">${L.items.map(x=>`<a class="item" href="${x[3]}" target="_blank" rel="noopener">
+        <img src="${IMG(x[4])}" alt="${x[1]}" loading="lazy">
+        <div><div class="role">${x[0]}</div>${x[1]}<div class="p">${eur(x[2])}</div></div></a>`).join("")}</div>
+      <div class="tip">${L.tip}</div>
+    </section>`;
+  });
+  main.innerHTML = html;
+}
+render();
+</script>
+</body>
+</html>
