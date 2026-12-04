@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looks casual magasin — IZAC</title>
+<style>
+  :root{--ink:#1E1B18;--soft:#62594F;--bg:#F3EFE8;--card:#FFFDF9;--line:#E2DACD;--accent:#7A4A2B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header,main,footer,.how{max-width:1100px;margin:auto;padding:0 16px}
+  header{padding-top:24px}
+  h1{font-family:Georgia,serif;font-weight:600;font-size:28px;margin:0 0 6px}
+  .sub{color:var(--soft);font-size:14px;line-height:1.5}
+  .how{margin-top:16px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  summary{font-weight:600;cursor:pointer;font-size:16px}
+  ol{padding-left:20px;line-height:1.55;font-size:15px}
+  ol li{margin-bottom:6px}
+  .mat{font-size:14px;color:var(--soft);line-height:1.5}
+  main{display:grid;gap:18px;padding-top:16px;padding-bottom:24px}
+  .look{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+  .num{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h2{font-family:Georgia,serif;font-size:21px;margin:3px 0}
+  .sw{display:flex;gap:4px;margin-top:4px}
+  .sw i{width:16px;height:16px;border-radius:50%;border:1px solid #0002}
+  .total{text-align:right}.total b{font-size:20px}.total span{display:block;font-size:12px;color:var(--soft)}
+  .stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+  .item{position:relative;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .item img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#EEE}
+  .item .pos{position:absolute;top:6px;left:6px;background:var(--ink);color:#F3EFE8;font-size:11px;font-weight:600;border-radius:10px;padding:2px 8px}
+  .item div.t{padding:7px 9px;font-size:13px;line-height:1.35}
+  .item .p{font-weight:600;margin-top:2px}
+  .steps{margin-top:12px;font-size:14px;line-height:1.5;border-left:3px solid var(--accent);padding-left:10px;color:var(--soft)}
+  .steps b{color:var(--ink)}
+  footer{font-size:12px;color:var(--soft);line-height:1.5;padding-bottom:40px}
+  @media print{details{display:block}.look{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Looks casual — montage magasin</h1>
+  <div class="sub">6 looks casual en 3 pièces : pull, veste, pantalon. Chacun est monté sur un seul cintre, avec la veste ouverte sur le pull et le pantalon accroché en dessous. Touchez un article pour ouvrir sa fiche.</div>
+</header>
+
+<div class="how">
+<details open>
+  <summary>Comment monter un look sur cintre</summary>
+  <ol>
+    <li><b>Pull porté</b> : mettez-le sur un cintre à épaules large. Remontez bien le col pour qu'il dépasse de la veste.</li>
+    <li><b>Veste</b> : enfilez-la par-dessus, sur le même cintre. Fermez le zip ou les pressions sur les 2/3 du bas et laissez le col ouvert pour montrer le pull.</li>
+    <li><b>Barrette de liaison</b> : accrochez-la au crochet du cintre du haut, puis le cintre à pinces du pantalon en bas de la barrette. Choisissez le cran qui place la taille du pantalon juste sous l'ourlet de la veste, sans vide entre les deux.</li>
+    <li><b>Pantalon</b> : pincez-le à la taille, de face, braguette fermée. Laissez tomber les jambes droites. Sur les coupes amples, gardez le volume, ne pliez pas.</li>
+        <li><b>Finitions</b> : rentrez les étiquettes dans les manches, alignez les épaules et le pli du pantalon. Posez une paire de chaussures au sol devant le look, si le magasin en a.</li>
+  </ol>
+  <div class="mat"><b>Matériel par look</b> : 1 cintre à épaules large, 1 cintre à pinces, 1 barrette de liaison (« connecteur de cintres » à crans). À ajouter à la commande de consommables si les magasins n'en ont pas.</div>
+</details>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  Prix relevés sur izac.fr le 04/12/2026 : ils peuvent inclure des promotions en cours et différer du prix magasin. Disponibilité web ≠ stock magasin : à vérifier dans Fastmag.
+</footer>
+
+<script>
+{
+const IMG = id => `https://cdn.shopify.com/s/files/1/0260/4253/1895/files/${id}.webp`;
+const P = h => `https://izac.fr/products/${h}`;
+const LOOKS = [
+ {t:"Ton sur ton marron", sw:["#4A3022","#6E4B33","#A8977E"],
+  steps:"<b>Le plus proche de l'esprit de tes photos.</b> Suédine marron foncé sur col montant marron. Pantalon urbain oversize taupe en bas. Tout reste dans les bruns, seules les matières changent.",
+  items:[
+   ["Veste","Blouson col montant en suédine marron foncé",137.99,P("blouson-col-montant-en-suede-marron-fonce"),"1_132b1237-d21f-4f83-a2a8-52e73ca9f05b"],
+   ["Pull porté","Pull col montant marron",89.99,P("pull-col-montant-marron"),"1_6892c337-899c-4475-b3ef-2eb4ade5537c"],
+   ["Pantalon","Pantalon urbain oversize taupe",79.99,P("pantalon-chino-a-plis-taupe-1"),"PCH26PILANA_TAUPE_1"]
+  ]},
+ {t:"Suédine marine & écru", sw:["#1F2A44","#EDE6D6","#5B7DA3"],
+  steps:"<b>Look clair et frais.</b> Le demi-zip écru, ouvert, ressort sous la suédine marine. Le pantalon oversize bleu denim reprend le bleu de la veste.",
+  items:[
+   ["Veste","Blouson col chemise en suédine marine",199.99,P("blouson-col-chemise-en-suede-marine"),"1_4a768676-6cd2-4563-9f74-c756e8025762"],
+   ["Pull porté","Pull col montant demi zippé écru",89.99,P("pull-col-montant-demi-zippe-ecru"),"1_f91d03d1-6258-4893-b2c4-0ed3c7aae212"],
+   ["Pantalon","Pantalon urbain oversize bleu denim",79.99,P("pantalon-chino-a-plis-bleu-denim"),"PCH26PILANA_BLEUD_1"]
+  ]},
+ {t:"Motard noir & taupe", sw:["#17171A","#8C7D6B","#3A3A3E"],
+  steps:"<b>Le plus urbain.</b> Motard en suédine noir ouvert sur un col montant taupe : le taupe casse le total noir. Pantalon urbain oversize noir en bas.",
+  items:[
+   ["Veste","Blouson motard en suédine noir",159.99,P("blouson-motard-en-suede-noir"),"1_aae1376a-beaa-459a-bab2-e252d76531a2"],
+   ["Pull porté","Pull col montant taupe",89.99,P("pull-col-montant-taupe"),"1_031a56db-5a5d-4208-b830-9186acc0c456"],
+   ["Pantalon","Pantalon urbain oversize noir",79.99,P("pantalon-chino-a-plis-noir"),"PCH26PILANA_NOIR_1"]
+  ]},
+ {t:"Kaki & camel", sw:["#5A5E3F","#7A5638","#B88B5A"],
+  steps:"<b>Look automne chaud.</b> Blouson kaki fermé à mi-hauteur sur le col cheminée châtain. Le chino armuré camel éclaircit le bas.",
+  items:[
+   ["Veste","Blouson col montant kaki",160.99,P("blouson-col-montant-kaki-1"),"1_9cf77787-1b49-4bfe-b907-d2f9d66da3de"],
+   ["Pull porté","Pull col cheminée en laine mérinos châtain",89.99,P("pull-col-cheminee-en-laine-merinos-chatain"),"1_4935a372-9c2f-48e4-86f6-dac5e4ef7e4d"],
+   ["Pantalon","Pantalon chino armuré camel",79.99,P("pantalon-armure-camel-1"),"1_29b1de19-c42c-482b-940c-d10b983c945f"]
+  ]},
+ {t:"Capuche beige & brut", sw:["#CDBB9C","#2F3F66","#22283A"],
+  steps:"<b>Look week-end.</b> Blouson à capuche beige ouvert, capuche sortie et bien gonflée. Le pull indigo dessous répond au jean brut. ",
+  items:[
+   ["Veste","Blouson avec capuche beige",159.99,P("blouson-avec-capuche-integree-beige"),"1_d3893782-e60d-48fe-bdc6-0d796dca87e8"],
+   ["Pull porté","Pull col rond indigo",79.99,P("pull-col-rond-indigo"),"1_ab7a222f-f53c-4079-882c-bc01327bef2d"],
+   ["Pantalon","Jean 5 poches regular brut",129.99,P("jean-5-poches-regular-brut-1"),"1_b1d70a72-fba6-41d9-9620-b475f657a71c"]
+  ]},
+ {t:"Surchemise noire & indigo", sw:["#1B1B1E","#2E3A66","#A8977E"],
+  steps:"<b>Look accessible, petit prix.</b> Surchemise noire portée ouverte comme une veste, sur le demi-zip indigo à moitié ouvert. Pantalon 5 poches taupe pour adoucir le noir.",
+  items:[
+   ["Veste","Surchemise casual noire",129.99,P("surchemise-casual-noire"),"2_87cb03df-0fd9-4523-a7df-0b40f25f026e"],
+   ["Pull porté","Pull col montant demi zippé indigo",89.99,P("pull-col-montant-demi-zippe-indigo"),"1_d60860bf-8480-44ba-831e-fe6a52e47171"],
+   ["Pantalon","Pantalon 5 poches taupe",79.99,P("pantalon-5-poches-taupe"),"1_91cd716d-4dc2-4ed3-b2e8-014f8ba9fe95"]
+  ]}
+];
+const eur = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+document.getElementById("main").innerHTML = LOOKS.map((L,i)=>{
+  const tot = L.items.reduce((s,x)=>s+x[2],0);
+  return `<section class="look">
+    <div class="head"><div>
+      <div class="num">Look casual ${i+1}</div>
+      <h2>${L.t}</h2>
+      <div class="sw">${L.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div>
+    </div><div class="total"><b>${eur(tot)}</b><span>${L.items.length} articles</span></div></div>
+    <div class="stack">${L.items.map(x=>`<a class="item" href="${x[3]}" target="_blank" rel="noopener">
+      <span class="pos">${x[0]}</span>
+      <img src="${IMG(x[4])}" alt="${x[1]}" loading="lazy">
+      <div class="t">${x[1]}<div class="p">${eur(x[2])}</div></div></a>`).join("")}</div>
+    <div class="steps">${L.steps}</div>
+  </section>`;
+}).join("");
+}
+</script>
+</body>
+</html>
